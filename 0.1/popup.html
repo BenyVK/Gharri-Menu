@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>🌐 Gharri Menu</h2>
+      <select id="modeSelect" class="mode-select">
+        <option value="calculator">🧮 ماشین‌حساب</option>
+        <option value="ping">📡 پینگ</option>
+        <option value="security">🔒 امنیت سایت</option>
+      </select>
+    </div>
+
+    <div id="calculatorSection" class="section active">
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-keys">
+        <button class="calc-btn func" data-action="clear">C</button>
+        <button class="calc-btn func" data-action="delete">⌫</button>
+        <button class="calc-btn func" data-action="percent">%</button>
+        <button class="calc-btn op" data-action="divide">÷</button>
+
+        <button class="calc-btn num" data-number="7">7</button>
+        <button class="calc-btn num" data-number="8">8</button>
+        <button class="calc-btn num" data-number="9">9</button>
+        <button class="calc-btn op" data-action="multiply">×</button>
+
+        <button class="calc-btn num" data-number="4">4</button>
+        <button class="calc-btn num" data-number="5">5</button>
+        <button class="calc-btn num" data-number="6">6</button>
+        <button class="calc-btn op" data-action="subtract">−</button>
+
+        <button class="calc-btn num" data-number="1">1</button>
+        <button class="calc-btn num" data-number="2">2</button>
+        <button class="calc-btn num" data-number="3">3</button>
+        <button class="calc-btn op" data-action="add">+</button>
+
+        <button class="calc-btn num zero" data-number="0">0</button>
+        <button class="calc-btn num" data-action="decimal">.</button>
+        <button class="calc-btn eq" data-action="calculate">=</button>
+      </div>
+    </div>
+
+    <div id="pingSection" class="section">
+      <div class="status-box" id="statusBox">
+        <span id="statusText">برای تست کلیک کنید</span>
+      </div>
+      <div class="ping-display" id="pingDisplay" style="display: none;">
+        <span class="ping-value" id="pingValue">--</span>
+        <span class="ping-unit">ms</span>
+      </div>
+      <div class="info">
+        <small>آخرین تست: <span id="lastTime">--</span></small>
+      </div>
+    </div>
+
+    <div id="securitySection" class="section">
+      <div class="status-box" id="secStatusBox">
+        <span id="secStatusText">برای بررسی کلیک کنید</span>
+      </div>
+      <div class="security-details" id="securityDetails" style="display: none;">
+        <div class="sec-row">
+          <span class="sec-label">وضعیت اتصال</span>
+          <span class="sec-value" id="secState">--</span>
+        </div>
+        <div class="sec-row">
+          <span class="sec-label">نسخه TLS</span>
+          <span class="sec-value" id="secProtocol">--</span>
+        </div>
+        <div class="sec-row">
+          <span class="sec-label">الگوریتم رمزنگاری</span>
+          <span class="sec-value" id="secCipher">--</span>
+        </div>
+        <div class="sec-row">
+          <span class="sec-label">صادرکننده گواهی</span>
+          <span class="sec-value" id="secIssuer">--</span>
+        </div>
+        <div class="sec-row">
+          <span class="sec-label">اعتبار تا</span>
+          <span class="sec-value" id="secValidTo">--</span>
+        </div>
+        <div class="sec-row">
+          <span class="sec-label">روزهای باقیمانده</span>
+          <span class="sec-value" id="secDaysLeft">--</span>
+        </div>
+      </div>
+      <div class="info">
+        <small>آخرین بررسی: <span id="secLastTime">--</span></small>
+      </div>
+    </div>
+  </div>
+
+  <div class="live-ping-bar" id="livePingBar">
+    <span class="live-dot" id="liveDot"></span>
+    <span class="live-text" id="liveText">در حال اتصال...</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

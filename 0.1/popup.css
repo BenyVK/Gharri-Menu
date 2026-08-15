@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  width: 300px;
+  background: #0d1117;
+  color: #c9d1d9;
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.container {
+  padding: 15px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+
+.header h2 {
+  font-size: 16px;
+  color: #58a6ff;
+  white-space: nowrap;
+}
+
+.mode-select {
+  background: #161b22;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  direction: rtl;
+}
+
+.mode-select:focus {
+  border-color: #58a6ff;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calc-display {
+  background: #010409;
+  border: 2px solid #30363d;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: left;
+  direction: ltr;
+  color: #f0f6fc;
+  margin-bottom: 10px;
+  min-height: 56px;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.calc-btn {
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  user-select: none;
+}
+
+.calc-btn:active {
+  transform: scale(0.95);
+}
+
+.calc-btn.num {
+  background: #21262d;
+  color: #f0f6fc;
+}
+
+.calc-btn.num:hover {
+  background: #30363d;
+}
+
+.calc-btn.op {
+  background: #f85149;
+  color: #fff;
+}
+
+.calc-btn.op:hover {
+  background: #ff7b72;
+}
+
+.calc-btn.func {
+  background: #21262d;
+  color: #58a6ff;
+}
+
+.calc-btn.func:hover {
+  background: #30363d;
+}
+
+.calc-btn.eq {
+  background: #238636;
+  color: #fff;
+}
+
+.calc-btn.eq:hover {
+  background: #2ea043;
+}
+
+.calc-btn.zero {
+  grid-column: span 2;
+}
+
+.status-box {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.status-box.loading {
+  background: #21262d;
+  color: #d29922;
+}
+
+.status-box.online {
+  background: #0f2d1f;
+  color: #3fb950;
+  border: 1px solid #3fb950;
+}
+
+.status-box.offline {
+  background: #3c1618;
+  color: #f85149;
+  border: 1px solid #f85149;
+}
+
+.ping-display {
+  margin: 12px 0;
+  padding: 15px;
+  background: #161b22;
+  border-radius: 12px;
+  border: 2px solid #30363d;
+  text-align: center;
+}
+
+.ping-value {
+  font-size: 38px;
+  font-weight: bold;
+  display: block;
+}
+
+.ping-unit {
+  font-size: 14px;
+  color: #8b949e;
+}
+
+.info {
+  margin-top: 10px;
+  color: #8b949e;
+  font-size: 11px;
+  text-align: center;
+}
+
+.security-details {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.sec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #21262d;
+  font-size: 12px;
+}
+
+.sec-row:last-child {
+  border-bottom: none;
+}
+
+.sec-label {
+  color: #8b949e;
+  white-space: nowrap;
+}
+
+.sec-value {
+  color: #c9d1d9;
+  font-weight: 600;
+  direction: ltr;
+  text-align: left;
+  word-break: break-word;
+}
+
+.live-ping-bar {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  height: 28px;
+  background: #010409;
+  border-top: 1px solid #30363d;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+  gap: 6px;
+  font-size: 11px;
+  z-index: 100;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8b949e;
+  animation: pulse 1.5s infinite;
+}
+
+.live-dot.good {
+  background: #3fb950;
+  animation: none;
+}
+
+.live-dot.medium {
+  background: #d29922;
+  animation: none;
+}
+
+.live-dot.bad {
+  background: #f85149;
+  animation: none;
+}
+
+.live-dot.offline {
+  background: #f85149;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.live-text {
+  color: #8b949e;
+  direction: ltr;
+}
